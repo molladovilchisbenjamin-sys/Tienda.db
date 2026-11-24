@@ -1,0 +1,6 @@
+com\poo\agenda\viewcontrollers\PrincipalController.class
+module-info.class
+com\poo\agenda\models\PersonaTabla.class
+com\poo\agenda\App.class
+com\poo\agenda\viewcontrollers\EdicionController.class
+com\poo\agenda\viewcontrollers\ListadoController.class

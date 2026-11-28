@@ -1,0 +1,10 @@
+com\datapars\libreria\model\Producto.class
+com\datapars\libreria\db\DatabaseConnection.class
+com\datapars\libreria\dao\VentaDAO.class
+com\datapars\libreria\ui\LoginController.class
+com\datapars\libreria\App.class
+com\datapars\libreria\service\VentaService.class
+com\datapars\libreria\model\Venta.class
+module-info.class
+com\datapars\libreria\dao\ProductoDAO.class
+com\datapars\libreria\ui\MainController.class

@@ -1,10 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
 
-<VBox alignment="CENTER" spacing="15" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.datapars.libreria.ui.LoginController">
-    <Label text="Iniciar Sesión" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-    <TextField fx:id="txtUser" promptText="Usuario (admin)" maxWidth="200"/>
-    <PasswordField fx:id="txtPass" promptText="Contraseña (1234)" maxWidth="200"/>
-    <Button text="Entrar" onAction="#handleLogin" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
-</VBox>
+<HBox xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.datapars.libreria.ui.LoginController" 
+      stylesheets="@styles.css"
+      prefWidth="850" prefHeight="550">
+
+    <!-- Panel Izquierdo: Formulario -->
+    <VBox alignment="CENTER_LEFT" spacing="25" styleClass="login-form-container" HBox.hgrow="ALWAYS">
+        
+        <!-- Logo / Marca -->
+        <Label text="📚 Librería" styleClass="logo-text"/>
+
+        <!-- Títulos -->
+        <VBox spacing="5">
+            <Label text="Bienvenido de nuevo" styleClass="greeting-text"/>
+            <Label text="Inicia sesión en tu cuenta" styleClass="title-text"/>
+        </VBox>
+
+        <!-- Contenedor de campos -->
+        <VBox spacing="10" maxWidth="350">
+            <Label text="Nombre del Empleado" styleClass="field-label"/>
+            <TextField fx:id="txtNombre" promptText="Ej. Benjamín Mollado" styleClass="login-field"/>
+            
+            <Label text="Contraseña" styleClass="field-label" style="-fx-padding: 10 0 0 0;"/>
+            <PasswordField fx:id="txtPass" promptText="Ingresa tu contraseña" styleClass="login-field"/>
+        </VBox>
+
+        <!-- Botón de Login -->
+        <Button text="Entrar" onAction="#handleLogin" styleClass="login-button" maxWidth="350" prefHeight="45"/>
+
+        <!-- Footer -->
+        <Region VBox.vgrow="ALWAYS" /> <!-- Empuja el footer hacia abajo -->
+        <Label text="Sistema de Gestión de Librería - POO" styleClass="login-footer"/>
+    </VBox>
+
+    <!-- Panel Derecho: Imagen con ImageView -->
+    <StackPane styleClass="login-image-panel" HBox.hgrow="ALWAYS">
+        <ImageView fitWidth="400" preserveRatio="true" smooth="true">
+            <image>
+                <Image url="@LogoLibreria.jpe"/>
+            </image>
+        </ImageView>
+    </StackPane>
+
+</HBox>

@@ -3,10 +3,12 @@ module com.datapars.libreria {
     requires javafx.fxml;
     requires java.sql;
     requires org.xerial.sqlitejdbc;
+    requires com.github.librepdf.openpdf; // Para los PDFs
+    requires java.desktop;                // Requerido por OpenPDF para fuentes
 
     opens com.datapars.libreria to javafx.fxml;
-    opens com.datapars.libreria.ui to javafx.fxml;       // Vital para que funcionen los controladores
-    opens com.datapars.libreria.model to javafx.base;    // Vital para los ComboBox y TableView
+    opens com.datapars.libreria.ui to javafx.fxml;
+    opens com.datapars.libreria.model to javafx.base;
     
     exports com.datapars.libreria;
 }

@@ -5,7 +5,11 @@ public class Empleado {
     private String nombre;
     private int edad;
     private String rfc;
-    private int idUsuario;
+    private int idUsuario; 
+    
+    // Campos extra para la tabla (vienen del JOIN con la tabla usuario)
+    private String rol;
+    private String username;
 
     public Empleado() {}
 
@@ -19,4 +23,10 @@ public class Empleado {
     public void setRfc(String rfc) { this.rfc = rfc; }
     public int getIdUsuario() { return idUsuario; }
     public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
+    
+    // Getters y Setters extra
+    public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
 }

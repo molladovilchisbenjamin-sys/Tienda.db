@@ -27,8 +27,8 @@ public class Producto {
     public int getExistencias() { return existencias; }
     public void setExistencias(int existencias) { this.existencias = existencias; }
     
-    @Override
+        @Override
     public String toString() {
-        return titulo + " ($" + precio + ") - Stock: " + existencias;
+        return titulo + " ($" + String.format("%.2f", precio) + ") - Stock: " + existencias;
     }
 }

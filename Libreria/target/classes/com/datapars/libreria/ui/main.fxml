@@ -4,104 +4,124 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<TabPane xmlns:fx="http://javafx.com/fxml/1" 
-         fx:controller="com.datapars.libreria.ui.MainController" 
-         tabClosingPolicy="UNAVAILABLE" 
-         stylesheets="@styles.css"
-         fx:id="mainTabPane">
+<StackPane xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="com.datapars.libreria.ui.MainController" 
+           stylesheets="@styles.css">
     
-    <!-- Pestaña 1: Inventario -->
-    <Tab text="Inventario">
-        <HBox spacing="20">
-            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-            
-            <GridPane hgap="10" vgap="15" minWidth="300">
-                <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cmbTipo" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="true" promptText="Ej. Libro, Manga..." maxWidth="200"/>
-                
-                <Label text="Título:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTitulo" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="200"/>
-                
-                <Label text="Autor:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtAutor" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="200"/>
-                
-                <Label text="Género:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtGenero" GridPane.rowIndex="3" GridPane.columnIndex="1" maxWidth="200"/>
-                
-                <Label text="Precio:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtPrecio" GridPane.rowIndex="4" GridPane.columnIndex="1" maxWidth="200"/>
-                
-                <Label text="Existencias:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtExistencias" GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="200"/>
-                
-                <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
-                    <Button text="Guardar" onAction="#handleGuardarProducto" styleClass="btn-primary"/>
-                    <Button text="Actualizar" onAction="#handleActualizarProducto" styleClass="btn-warning"/>
-                    <Button text="Eliminar" onAction="#handleEliminarProducto" styleClass="btn-danger"/>
-                </HBox>
-            </GridPane>
-
-            <TableView fx:id="tblProductos" HBox.hgrow="ALWAYS" prefHeight="350">
-                <columns>
-                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
-                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="150"/>
-                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="120"/>
-                    <TableColumn fx:id="colGenero" text="Género" prefWidth="100"/>
-                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="80"/>
-                    <TableColumn fx:id="colExistencias" text="Stock" prefWidth="60"/>
-                </columns>
-            </TableView>
-        </HBox>
-    </Tab>
-    
-    <!-- Pestaña 2: Venta -->
-    <Tab text="Realizar Venta">
-        <HBox spacing="20">
-            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-            
-            <VBox spacing="15" minWidth="300">
-                <Label text="Selecciona un producto:" styleClass="label-title"/>
-                <ComboBox fx:id="cmbProductos" maxWidth="250" promptText="Selecciona producto"/>
-                
-                <Label text="Cantidad:" styleClass="label-title"/>
-                <TextField fx:id="txtCantidad" maxWidth="100"/>
-                
-                <Button text="Procesar Venta" onAction="#handleVender" styleClass="btn-success" prefHeight="40" maxWidth="200" fx:id="btnVender"/>
-            </VBox>
-            
-            <VBox spacing="15" styleClass="panel-detalles" HBox.hgrow="ALWAYS" fx:id="panelDetallesVenta">
-                <Label text="Detalles del Producto" styleClass="label-title"/>
-                <TextArea fx:id="txtDetallesProducto" editable="false" prefHeight="120" wrapText="true"/>
-                
-                <Label text="Resumen de Compra" styleClass="label-title"/>
-                <TextArea fx:id="txtResumenCompra" editable="false" prefHeight="120" wrapText="true" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold;"/>
-            </VBox>
-        </HBox>
-    </Tab>
-
-    <!-- Pestaña 3: Historial -->
-    <Tab text="Historial de Ventas">
-        <VBox spacing="15">
-            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-            
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Buscar por ID:" styleClass="label-title"/>
-                <TextField fx:id="txtBuscarIdVenta" promptText="Ej. 1" maxWidth="100"/>
-                <Button text="Buscar" onAction="#handleBuscarVenta" styleClass="btn-primary"/>
-                <Button text="Mostrar Todo" onAction="#handleMostrarTodasVentas" styleClass="btn-secondary"/>
+    <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+        
+        <!-- Pestaña 1: Inventario -->
+        <Tab text="Inventario" fx:id="tabInventario">
+            <HBox spacing="20">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <GridPane hgap="10" vgap="15" minWidth="300">
+                    <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Selecciona tipo" maxWidth="200"/>
+                    <Label text="Título:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTitulo" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Autor:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAutor" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Género:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtGenero" GridPane.rowIndex="3" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Precio:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPrecio" GridPane.rowIndex="4" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Existencias:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtExistencias" GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="200"/>
+                    <HBox spacing="10" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                        <Button text="Guardar" onAction="#handleGuardarProducto" styleClass="btn-primary"/>
+                        <Button text="Actualizar" onAction="#handleActualizarProducto" styleClass="btn-warning"/>
+                        <Button text="Eliminar" onAction="#handleEliminarProducto" styleClass="btn-danger"/>
+                    </HBox>
+                </GridPane>
+                <TableView fx:id="tblProductos" HBox.hgrow="ALWAYS" prefHeight="350">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                        <TableColumn fx:id="colTitulo" text="Título" prefWidth="150"/>
+                        <TableColumn fx:id="colAutor" text="Autor" prefWidth="120"/>
+                        <TableColumn fx:id="colGenero" text="Género" prefWidth="100"/>
+                        <TableColumn fx:id="colPrecio" text="Precio" prefWidth="80"/>
+                        <TableColumn fx:id="colExistencias" text="Stock" prefWidth="60"/>
+                    </columns>
+                </TableView>
             </HBox>
-            
-            <TableView fx:id="tblVentas" VBox.vgrow="ALWAYS">
-                <columns>
-                    <TableColumn fx:id="colVentaId" text="ID Venta" prefWidth="70"/>
-                    <TableColumn fx:id="colVentaFecha" text="Fecha" prefWidth="150"/>
-                    <TableColumn fx:id="colVentaProducto" text="Producto" prefWidth="200"/>
-                    <TableColumn fx:id="colVentaEmpleado" text="Empleado" prefWidth="150"/>
-                    <TableColumn fx:id="colVentaCantidad" text="Cantidad" prefWidth="80"/>
-                    <TableColumn fx:id="colVentaTotal" text="Total ($)" prefWidth="100"/>
-                </columns>
-            </TableView>
-        </VBox>
-    </Tab>
-</TabPane>
+        </Tab>
+        
+        <!-- Pestaña 2: Venta -->
+        <Tab text="Realizar Venta" fx:id="tabVenta">
+            <HBox spacing="20">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <VBox spacing="15" minWidth="300">
+                    <Label text="Selecciona un producto:" styleClass="label-title"/>
+                    <ComboBox fx:id="cmbProductos" maxWidth="250" promptText="Selecciona producto"/>
+                    <Label text="Cantidad:" styleClass="label-title"/>
+                    <TextField fx:id="txtCantidad" maxWidth="100"/>
+                    <Button text="Procesar Venta" onAction="#handleVender" styleClass="btn-success" prefHeight="40" maxWidth="200" fx:id="btnVender"/>
+                </VBox>
+                <VBox spacing="15" styleClass="panel-detalles" HBox.hgrow="ALWAYS" fx:id="panelDetallesVenta">
+                    <Label text="Detalles del Producto" styleClass="label-title"/>
+                    <TextArea fx:id="txtDetallesProducto" editable="false" prefHeight="120" wrapText="true"/>
+                    <Label text="Resumen de Compra" styleClass="label-title"/>
+                    <TextArea fx:id="txtResumenCompra" editable="false" prefHeight="120" wrapText="true" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <!-- Pestaña 3: Historial -->
+        <Tab text="Historial de Ventas" fx:id="tabHistorial">
+            <VBox spacing="15">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Buscar por ID:" styleClass="label-title"/>
+                    <TextField fx:id="txtBuscarIdVenta" promptText="Ej. 1" maxWidth="100"/>
+                    <Button text="Buscar" onAction="#handleBuscarVenta" styleClass="btn-primary"/>
+                    <Button text="Mostrar Todo" onAction="#handleMostrarTodasVentas" styleClass="btn-secondary"/>
+                </HBox>
+                <TableView fx:id="tblVentas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colVentaId" text="ID Venta" prefWidth="70"/>
+                        <TableColumn fx:id="colVentaFecha" text="Fecha" prefWidth="150"/>
+                        <TableColumn fx:id="colVentaProducto" text="Producto" prefWidth="200"/>
+                        <TableColumn fx:id="colVentaEmpleado" text="Empleado" prefWidth="150"/>
+                        <TableColumn fx:id="colVentaCantidad" text="Cantidad" prefWidth="80"/>
+                        <TableColumn fx:id="colVentaTotal" text="Total ($)" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Pestaña 4: Registrar Empleado -->
+        <Tab text="Registrar Empleado" fx:id="tabEmpleado">
+            <HBox spacing="20">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <GridPane hgap="10" vgap="15" minWidth="300">
+                    <Label text="Nombre completo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEmpNombre" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Edad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEmpEdad" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="RFC:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEmpRfc" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="200"/>
+                    <Label text="Rol asignado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbEmpRol" GridPane.rowIndex="3" GridPane.columnIndex="1" maxWidth="200" promptText="Selecciona rol"/>
+                    <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                        <Button text="Guardar Nuevo" onAction="#handleGuardarEmpleado" styleClass="btn-primary"/>
+                        <Button text="Actualizar" onAction="#handleActualizarEmpleado" styleClass="btn-warning"/>
+                        <Button text="Eliminar" onAction="#handleEliminarEmpleado" styleClass="btn-danger"/>
+                    </HBox>
+                </GridPane>
+                <TableView fx:id="tblEmpleados" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colEmpId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colEmpNombre" text="Nombre" prefWidth="150"/>
+                        <TableColumn fx:id="colEmpEdad" text="Edad" prefWidth="60"/>
+                        <TableColumn fx:id="colEmpRfc" text="RFC" prefWidth="100"/>
+                        <TableColumn fx:id="colEmpRol" text="Rol" prefWidth="100"/>
+                        <TableColumn fx:id="colEmpUser" text="Username (Rol)" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </HBox>
+        </Tab>
+    </TabPane>
+
+    <Button text="Cerrar Sesión" onAction="#handleCerrarSesion" styleClass="btn-danger" StackPane.alignment="TOP_RIGHT" style="-fx-translate-x: -15; -fx-translate-y: 6; -fx-padding: 5 15 5 15; -fx-font-size: 12px;"/>
+</StackPane>

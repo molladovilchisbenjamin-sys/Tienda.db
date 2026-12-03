@@ -1,97 +1,83 @@
-/* --- ESTILOS GLOBALES --- */
-.root {
-    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-    -fx-background-color: #F4F6F9;
+/* =========================================
+   DISEÑO LOGIN: SPLIT SCREEN (Librería)
+   ========================================= */
+
+/* Panel izquierdo (Formulario) */
+.login-form-container {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 50 60 30 60; 
+    -fx-pref-width: 450;
+    -fx-min-width: 400;
 }
 
-/* --- PESTAÑAS (TABS) --- */
-.tab-pane .tab-header-area .tab-header-background {
-    -fx-background-color: #2C3E50;
+/* Panel derecho (Fondo de la Imagen) */
+.login-image-panel {
+    /* Pon aquí el código hexadecimal del color de fondo de tu imagen. 
+       Si tu imagen tiene fondo transparente, puedes usar #F8F9FA o dejarlo blanco */
+    -fx-background-color: #E67E22; 
+    -fx-pref-width: 400;
+    -fx-min-width: 300;
 }
-.tab-pane .tab {
-    -fx-background-color: transparent;
-    -fx-padding: 8 20 8 20;
-}
-.tab-pane .tab .tab-label {
-    -fx-text-fill: #BDC3C7;
+
+/* Textos */
+.logo-text {
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
+    -fx-text-fill: #E67E22; 
+}
+
+.greeting-text {
     -fx-font-size: 14px;
-}
-.tab-pane .tab:selected {
-    -fx-background-color: #34495E;
-}
-.tab-pane .tab:selected .tab-label {
-    -fx-text-fill: #FFFFFF;
-}
-.tab-pane .tab-content-area {
-    -fx-background-color: #FFFFFF;
-    -fx-padding: 15;
+    -fx-text-fill: #7F8C8D;
 }
 
-/* --- BOTONES --- */
-.button {
-    -fx-background-radius: 5;
-    -fx-padding: 8 15 8 15;
+.title-text {
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: white;
-    -fx-cursor: hand;
-    -fx-transition: all 0.3s; /* Transición suave */
-}
-.button:hover {
-    -fx-opacity: 0.85;
+    -fx-text-fill: #2C3E50;
 }
 
-.btn-primary { -fx-background-color: #3498DB; }
-.btn-success { -fx-background-color: #2ECC71; }
-.btn-warning { -fx-background-color: #F39C12; }
-.btn-danger { -fx-background-color: #E74C3C; }
-.btn-secondary { -fx-background-color: #95A5A6; }
+.login-footer {
+    -fx-font-size: 11px;
+    -fx-text-fill: #BDC3C7;
+}
 
-/* --- CAMPOS DE TEXTO Y COMBOS --- */
-.text-field, .combo-box, .text-area {
+/* Campos de texto */
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495E;
+}
+
+.login-field {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #DCDDE1;
+    -fx-border-color: #BDC3C7;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
-    -fx-padding: 8;
-    -fx-font-size: 13px;
+    -fx-padding: 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2C3E50;
 }
-.text-field:focused, .combo-box:focused, .text-area:focused {
-    -fx-border-color: #3498DB;
+
+.login-field:focused {
+    -fx-border-color: #E67E22; 
     -fx-border-width: 2;
 }
 
-/* --- TABLAS (TABLEVIEW) --- */
-.table-view {
-    -fx-background-color: transparent;
-    -fx-border-color: #DCDDE1;
-    -fx-border-radius: 5;
-}
-.table-view .column-header-background {
-    -fx-background-color: #ECF0F1;
-}
-.table-view .column-header, .table-view .filler {
-    -fx-background-color: transparent;
-    -fx-size: 35;
-}
-.table-view .column-header .label {
-    -fx-text-fill: #2C3E50;
-    -fx-font-weight: bold;
-}
-.table-row-cell:odd { -fx-background-color: #F8F9F9; }
-.table-row-cell:even { -fx-background-color: #FFFFFF; }
-.table-row-cell:selected { -fx-background-color: #3498DB; -fx-text-fill: white; }
-
-/* --- PANELES DE DETALLES --- */
-.panel-detalles {
-    -fx-background-color: #F8F9F9;
-    -fx-border-color: #DCDDE1;
-    -fx-border-radius: 5;
-    -fx-background-radius: 5;
-    -fx-padding: 15;
-}
-.label-title {
+/* Botón Naranja */
+.login-button {
+    -fx-background-color: #E67E22;
+    -fx-background-radius: 4;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #2C3E50;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #D35400; 
+}
+
+.login-button:pressed {
+    -fx-background-color: #A04000;
 }

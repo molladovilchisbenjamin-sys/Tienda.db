@@ -8,8 +8,15 @@ import java.util.List;
 
 public class ProductoDAO {
     
-    public void insertar(Producto p) throws SQLException {
-        String sql = "INSERT INTO producto(tipo, titulo, autor, genero, precio, existencias) VALUES(?,?,?,?,?,?)";
+    // NUEVO MÉTODO: Lógica UPSERT (Inserta o actualiza existencias si ya existe)
+    public void insertarOActualizar(Producto p) throws SQLException {
+        String sql = "INSERT INTO producto(tipo, titulo, autor, genero, precio, existencias) " +
+                     "VALUES(?,?,?,?,?,?) " +
+                     "ON CONFLICT(titulo, autor) DO UPDATE SET " +
+                     "existencias = existencias + excluded.existencias, " +
+                     "precio = excluded.precio, " +
+                     "tipo = excluded.tipo, " +
+                     "genero = excluded.genero";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, p.getTipo());
@@ -61,6 +68,15 @@ public class ProductoDAO {
             ps.executeUpdate();
         }
     }
+    
+    public void descontarStock(int idProducto, int cantidad, Connection conn) throws SQLException {
+        String sql = "UPDATE producto SET existencias = existencias - ? WHERE id_producto = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, cantidad);
+            ps.setInt(2, idProducto);
+            ps.executeUpdate();
+        }
+    }
 
     public void eliminar(int id) throws SQLException {
         String sql = "DELETE FROM producto WHERE id_producto = ?";
@@ -71,7 +87,6 @@ public class ProductoDAO {
         }
     }
 
-    // Método auxiliar para no repetir código
     private Producto mapearProducto(ResultSet rs) throws SQLException {
         Producto p = new Producto();
         p.setIdProducto(rs.getInt("id_producto"));

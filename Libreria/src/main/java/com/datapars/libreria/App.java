@@ -11,7 +11,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
 
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/com/datapars/libreria/ui/login.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 400, 300);
+        Scene scene = new Scene(fxmlLoader.load(), 850, 550);
         stage.setTitle("Librería - Iniciar Sesión");
         stage.setScene(scene);
         stage.show();
